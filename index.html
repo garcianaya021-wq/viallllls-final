@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075b39">
+  <title>CECyTO Vial | Villa Victoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="reglamento-data.js" defer></script>
+  <script src="catalogos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- PANTALLA 1: PORTADA -->
+  <section id="screen-cover" class="screen cover-screen active">
+    <img class="cover-image" src="assets/portada.jpg" alt="Portada CECyTO Vial">
+    <div class="cover-overlay"></div>
+    <div class="cover-brand">
+      <img src="logocecy.jpg" alt="Logotipo CECyTEM">
+      <div><strong>CECyTO <span>VIAL</span></strong><small>VILLA VICTORIA · ESTADO DE MÉXICO</small></div>
+    </div>
+    <div class="cover-bottom">
+      <p>EDUCACIÓN · PREVENCIÓN · RESPONSABILIDAD</p>
+      <div class="cover-actions"><button id="btn-start" class="btn-main btn-cover">COMENZAR <span>→</span></button><button id="btn-admin-access" class="btn-admin-cover" type="button">ACCESO ADMINISTRADOR</button></div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: AUTENTICACIÓN -->
+  <section id="screen-auth" class="screen auth-screen">
+    <div class="auth-visual">
+      <div class="auth-brand">
+        <img src="logocecy.jpg" alt="CECyTEM">
+        <strong>CECyTO <span>VIAL</span></strong>
+      </div>
+      <div class="auth-visual-copy">
+        <span class="eyebrow light">VILLA VICTORIA · ESTADO DE MÉXICO</span>
+        <h1>En el camino,<br><em>tu decisión importa.</em></h1>
+        <p>Consulta, aprende y practica una cultura vial responsable para proteger a nuestra comunidad.</p>
+        <img src="assets/mascota-saludando.png" alt="Mascota de la plataforma">
+      </div>
+      <small class="auth-visual-foot">CECyTEM · EDUCACIÓN PARA LA SEGURIDAD VIAL</small>
+    </div>
+    <div class="auth-panel">
+      <button id="btn-back-cover" class="back-link">← Volver a portada</button>
+      <div class="auth-card">
+        <span class="eyebrow">PLATAFORMA EDUCATIVA</span>
+        <h2 id="auth-heading">Bienvenido</h2>
+        <p id="auth-subtitle" class="muted">Inicia sesión para continuar.</p>
+        <div class="auth-tabs" id="user-auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Iniciar sesión</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Crear cuenta</button>
+        </div>
+        <form id="form-admin-login" class="auth-form hidden" autocomplete="off">
+          <div class="admin-login-label">ACCESO PRIVADO · ADMINISTRACIÓN</div>
+          <label>Correo Gmail<input id="admin-login-email" type="email" autocomplete="username" placeholder="administrador@gmail.com" required></label>
+          <label>Contraseña<input id="admin-login-password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required></label>
+          <button type="submit" class="btn-main w-100">ENTRAR COMO ADMINISTRADOR <span>→</span></button>
+          <button id="btn-back-user-login" class="auth-back-user" type="button">← Volver al acceso de usuario</button>
+        </form>
+        <form id="form-login" class="auth-form" autocomplete="off">
+          <label>Correo electrónico<input id="login-email" type="email" autocomplete="off" readonly placeholder="tucorreo@ejemplo.com" required></label>
+          <label>Contraseña<input id="login-password" type="password" autocomplete="off" readonly placeholder="Tu contraseña" required></label>
+          <button type="submit" class="btn-main w-100">INICIAR SESIÓN <span>→</span></button>
+        </form>
+        <form id="form-register" class="auth-form hidden" autocomplete="off">
+          <label>Nombre completo<input id="register-name" type="text" autocomplete="name" maxlength="100" placeholder="Nombre y apellidos" required></label>
+          <label>Correo electrónico<input id="register-email" type="email" autocomplete="off" placeholder="tucorreo@ejemplo.com" required></label>
+          <label>Contraseña<input id="register-password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required></label>
+          <label>Confirmar contraseña<input id="register-confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña" required></label>
+          <button type="submit" class="btn-main w-100">CREAR MI CUENTA <span>→</span></button>
+        </form>
+        <div id="auth-message" class="form-message" role="status"></div>
+        <p class="auth-security">🔒 Tu cuenta y tus registros están protegidos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: APLICACIÓN -->
+  <section id="screen-app" class="screen app-screen">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img src="logocecy.jpg" alt="CECyTEM">
+        <div><strong>CECyTO <span>VIAL</span></strong><small>VILLA VICTORIA</small></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar" id="user-avatar">U</div>
+        <div><strong id="sidebar-user-name">Usuario</strong><small id="sidebar-user-role">USUARIO</small></div>
+      </div>
+      <p class="side-label">MENÚ PRINCIPAL</p>
+      <nav class="side-nav">
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Inicio</button>
+        <button class="nav-link" data-view="reglamento"><span>▤</span> Reglamento vial</button>
+        <button class="nav-link" data-view="infracciones"><span>⚠</span> Infracciones</button>
+        <button class="nav-link" data-view="seguridad"><span>✳</span> Seguridad vial</button>
+        <button class="nav-link" data-view="vehiculos"><span>▣</span> Mis vehículos</button>
+        <button class="nav-link" data-view="evaluacion"><span>✓</span> Academia vial</button>
+        <button class="nav-link" data-view="historial"><span>◷</span> Mi historial</button>
+        <button class="nav-link" data-view="reportes"><span>⚑</span> Reportar situación</button>
+        <button class="nav-link" data-view="estadisticas"><span>▥</span> Estadísticas</button>
+      </nav>
+      <div id="admin-nav" class="hidden">
+        <p class="side-label side-label-gap">ADMINISTRACIÓN</p>
+        <nav class="side-nav">
+          <button class="nav-link" data-view="administracion"><span>⚙</span> Panel administrador</button>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <img src="assets/mascota-frontal.png" alt="Mascota">
+        <strong>¡Conduce con responsabilidad!</strong>
+        <small>Tu decisión hace la diferencia.</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu" class="mobile-menu" aria-label="Abrir menú">☰</button>
+          <span class="breadcrumb-brand">CECyTO Vial</span><span class="breadcrumb-separator">/</span>
+          <strong id="current-view-title">Inicio</strong>
+        </div>
+        <div class="topbar-user">
+          <span class="online-dot"></span>
+          <span id="top-user-name">Usuario</span>
+          <span id="top-user-role" class="role-chip">USUARIO</span>
+          <button id="btn-logout" class="logout-btn">Cerrar sesión ↗</button>
+        </div>
+      </header>
+
+      <div class="view-stage">
+        <section id="view-dashboard" class="app-view active">
+          <div class="view-heading">
+            <div><span class="eyebrow">TU ESPACIO DE APRENDIZAJE</span><h1>¡Hola, <em id="welcome-name">Usuario</em>!</h1><p>Bienvenido a CECyTO Vial. ¿Qué te gustaría aprender hoy?</p></div>
+            <div class="heading-mascot"><img src="assets/mascota-saludando.png" alt="Mascota"></div>
+          </div>
+          <div class="dashboard-hero">
+            <div><span>EDUCACIÓN · PREVENCIÓN · RESPONSABILIDAD</span><h2>En el camino,<br><em>tu decisión importa.</em></h2><p>Conoce las reglas, identifica riesgos y fortalece tus conocimientos para construir una comunidad vial más segura.</p><button class="btn-lime" data-open-view="seguridad">Explorar seguridad vial →</button></div>
+            <img src="assets/mascota-lateral.png" alt="Mascota CECyTEM">
+          </div>
+          <div class="section-heading"><div><h2>Explora la plataforma</h2><p>Selecciona un módulo para comenzar.</p></div><span>ACCESO RÁPIDO</span></div>
+          <div class="module-grid">
+            <button class="module-card" data-open-view="reglamento"><span class="module-icon green">▤</span><b>Reglamento vial</b><small>Consulta artículos y disposiciones.</small><i>↗</i></button>
+            <button class="module-card" data-open-view="infracciones"><span class="module-icon amber">⚠</span><b>Infracciones</b><small>Conoce las conductas de riesgo.</small><i>↗</i></button>
+            <button class="module-card" data-open-view="seguridad"><span class="module-icon blue">✳</span><b>Seguridad vial</b><small>Aprende medidas de prevención.</small><i>↗</i></button>
+            <button class="module-card" data-open-view="vehiculos"><span class="module-icon purple">▣</span><b>Mis vehículos</b><small>Administra tus automóviles.</small><i>↗</i></button>
+            <button class="module-card" data-open-view="evaluacion"><span class="module-icon green">✓</span><b>Academia vial</b><small>Pon a prueba tus conocimientos.</small><i>↗</i></button>
+            <button class="module-card" data-open-view="reportes"><span class="module-icon amber">⚑</span><b>Reportar situación</b><small>Registra una situación de riesgo.</small><i>↗</i></button>
+          </div>
+          <div class="dashboard-stats">
+            <article><span>VEHÍCULOS</span><b id="dash-vehicles">0</b></article>
+            <article><span>EVALUACIONES</span><b id="dash-quizzes">0</b></article>
+            <article><span>MEJOR RESULTADO</span><b id="dash-best-score">—</b></article>
+          </div>
+        </section>
+
+        <section id="view-reglamento" class="app-view">
+          <div class="view-heading compact">
+            <div><span class="eyebrow">CENTRO DE CONSULTA NORMATIVA</span><h1>Reglamento <em>vial</em></h1>
+            <p>Conoce las reglas de circulación del Estado de México, comprende tus obligaciones y consulta las fuentes jurídicas oficiales.</p></div>
+            <div class="heading-icon">▤</div>
+          </div>
+
+          <div class="law-hero">
+            <div><span class="eyebrow light">MOVILIDAD SEGURA · RESPONSABILIDAD COMPARTIDA</span>
+              <h2>Las reglas viales<br><em>protegen vidas.</em></h2>
+              <p>Explora los temas por categoría, busca artículos y revisa ejemplos para peatones, ciclistas, motociclistas y conductores.</p>
+            </div>
+            <div class="law-hero-icon">⚖️</div>
+          </div>
+
+          <div class="law-source-strip">
+            <article><b>Reglamento de Tránsito del Estado de México</b><span>La copia de referencia compartida indica última reforma del 3 de febrero de 2023. Comprueba reformas posteriores antes de usarla como fundamento de una sanción.</span><a href="https://legislacion.edomex.gob.mx/" target="_blank" rel="noopener noreferrer">Portal oficial de legislación ↗</a></article>
+            <article><b>Ley de Movilidad y Seguridad Vial del Estado de México y sus Municipios</b><span>Publicada el 21 de mayo de 2024. El portal legislativo consultado muestra el texto con leyenda “Sin reformas”.</span><a href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/ley/vig/leyvig222.pdf" target="_blank" rel="noopener noreferrer">Leer la ley estatal ↗</a></article>
+            <article><b>Programa Estatal de Movilidad, Seguridad Vial y Transporte 2024–2029</b><span>Propone tres ejes: integración, mejoramiento y protección. Se usa para explicar objetivos y políticas, no para sustituir artículos del Reglamento.</span><a href="https://smovilidad.edomex.gob.mx/" target="_blank" rel="noopener noreferrer">Secretaría de Movilidad ↗</a></article>
+          </div>
+          <div class="catalog-intro legal-note">
+            <h2>Cómo leer estas fichas</h2>
+            <p><b>Fundamento:</b> identifica el artículo o documento de referencia. <b>Explicación:</b> traduce la regla a lenguaje sencillo. <b>Ejemplo:</b> muestra cómo aplicarla en una situación cotidiana. Las recomendaciones preventivas se identifican como tales y no se presentan como texto literal de la ley. Las multas y sanciones no se estiman en estas tarjetas: deben consultarse en la versión vigente y en la tabla oficial aplicable.</p>
+          </div>
+
+          <div class="law-tools">
+            <div class="toolbar">
+              <input id="rule-search" type="search" placeholder="Buscar: semáforo, velocidad, casco, peatón, artículo...">
+              <select id="rule-category"><option value="">Todas las categorías</option></select>
+            </div>
+            <div class="law-results-meta"><span id="rules-count">Cargando temas...</span><span id="rules-status" class="form-message" role="status"></span></div>
+          </div>
+          <div id="rules-list" class="records-grid law-grid"></div>
+
+        </section>
+
+        <section id="view-infracciones" class="app-view">
+          <div class="view-heading compact">
+            <div><span class="eyebrow">PREVENCIÓN Y RESPONSABILIDAD</span><h1>Infracciones <em>y conductas de riesgo</em></h1>
+            <p>Consulta conductas reguladas y factores de riesgo. Cada ficha distingue el fundamento disponible de las recomendaciones preventivas.</p></div>
+            <div class="heading-icon">25</div>
+          </div>
+          <div class="catalog-intro">
+            <h2>Conocer la falta ayuda a prevenirla</h2>
+            <p>Este catálogo reúne 25 fichas. Algunas describen supuestos regulados en el Reglamento consultado y otras explican factores de riesgo cuya sanción específica debe verificarse en la norma vigente. No se inventan montos de multas ni se afirma que toda conducta descrita tenga una sanción idéntica en cualquier circunstancia.</p>
+          </div>
+          <div class="toolbar catalog-toolbar">
+            <input id="fault-search" type="search" placeholder="Buscar por infracción, conducta o recomendación...">
+            <select id="fault-category"><option value="">Todas las categorías</option></select>
+          </div>
+          <div class="catalog-count" id="fault-count">25 infracciones</div>
+          <div id="faults-list" class="records-grid image-catalog-grid"></div>
+        </section>
+
+        <section id="view-seguridad" class="app-view">
+          <div class="safety-banner">
+            <div><span class="eyebrow light">CULTURA DE PREVENCIÓN</span>
+              <h1>La seguridad vial<br><em>es responsabilidad de todos.</em></h1>
+              <p>24 temas prácticos para protegerte y cuidar a las demás personas en cada recorrido.</p>
+            </div>
+            <img src="assets/mascota-cercana.png" alt="Mascota CECyTEM">
+          </div>
+          <div class="catalog-intro">
+            <h2>Aprende a prevenir riesgos</h2>
+            <p>Explora las fichas, abre cada recomendación y agrega tus propias fotografías JPG en la carpeta indicada del proyecto.</p>
+          </div>
+          <div class="toolbar catalog-toolbar">
+            <input id="safety-search" type="search" placeholder="Buscar tema de seguridad vial...">
+            <select id="safety-category"><option value="">Todas las categorías</option></select>
+          </div>
+          <div class="catalog-count" id="safety-count">24 temas de seguridad vial</div>
+          <div id="safety-catalog" class="records-grid image-catalog-grid"></div>
+        </section>
+
+        <section id="view-vehiculos" class="app-view">
+          <div class="view-heading compact"><div><span class="eyebrow">TU INFORMACIÓN PERSONAL</span><h1>Mis <em>vehículos</em></h1><p>Registra tus vehículos y consulta los que tienes asociados.</p></div><div class="heading-icon">▣</div></div>
+          <div class="two-column">
+            <form id="vehicle-form" class="panel-card">
+              <h2>Registrar vehículo</h2><p>Completa los datos de tu automóvil.</p>
+              <div class="form-grid">
+                <label>Tipo<select name="tipo" required><option value="">Selecciona</option><option>Automóvil</option><option>Motocicleta</option><option>Camioneta</option><option>Otro</option></select></label>
+                <label>Marca<input name="marca" maxlength="50" placeholder="Ej. Nissan" required></label>
+                <label>Modelo<input name="modelo" maxlength="50" placeholder="Ej. Versa" required></label>
+                <label>Año<input name="anio" type="number" min="1950" max="2035" placeholder="2024" required></label>
+                <label>Placas<input name="placas" maxlength="15" placeholder="ABC-123-A" required></label>
+                <label>Color<input name="color" maxlength="30" placeholder="Ej. Blanco"></label>
+              </div>
+              <button class="btn-main" type="submit">GUARDAR VEHÍCULO →</button><div id="vehicle-message" class="form-message"></div>
+            </form>
+            <div class="panel-card"><h2>Vehículos registrados</h2><p>Solo tú puedes consultar tus vehículos.</p><div id="vehicles-list" class="record-list"><div class="empty-state">Todavía no hay vehículos registrados.</div></div></div>
+          </div>
+        </section>
+
+        <section id="view-evaluacion" class="app-view">
+          <div class="view-heading compact"><div><span class="eyebrow">PON A PRUEBA LO QUE SABES</span><h1>Academia <em>vial</em></h1><p>Contesta las preguntas y conoce tu resultado.</p></div><div class="heading-icon">✓</div></div>
+          <div class="quiz-layout">
+            <div class="quiz-intro"><img src="assets/mascota-frontal.png" alt="Mascota"><h2>¡Tú puedes!</h2><p>Lee cada pregunta con atención. Al finalizar podrás conocer tus aciertos.</p><div class="quiz-counter"><b id="quiz-counter">1/5</b><span>PREGUNTAS</span></div></div>
+            <div class="panel-card quiz-card"><div class="quiz-top"><span id="quiz-step">PREGUNTA 1 DE 5</span><span id="quiz-progress-text">0% COMPLETADO</span></div><div class="progress"><span id="quiz-progress"></span></div><div id="quiz-content"></div><div class="quiz-actions"><button id="quiz-prev" class="btn-secondary" type="button" disabled>← Anterior</button><button id="quiz-next" class="btn-main" type="button">Siguiente →</button></div><div id="quiz-feedback" class="form-message"></div></div>
+          </div>
+        </section>
+
+        <section id="view-historial" class="app-view">
+          <div class="view-heading compact"><div><span class="eyebrow">TU ACTIVIDAD</span><h1>Mi <em>historial</em></h1><p>Consulta tus evaluaciones y reportes enviados.</p></div><div class="heading-icon">◷</div></div>
+          <div class="two-column"><div class="panel-card"><h2>Evaluaciones realizadas</h2><div id="history-quizzes" class="record-list"></div></div><div class="panel-card"><h2>Reportes enviados</h2><div id="history-reports" class="record-list"></div></div></div>
+        </section>
+
+        <section id="view-reportes" class="app-view">
+          <div class="view-heading compact"><div><span class="eyebrow">PARTICIPA EN TU COMUNIDAD</span><h1>Reportar <em>situación</em></h1><p>Comparte una situación vial para fines de registro y prevención.</p></div><div class="heading-icon warning">⚑</div></div>
+          <form id="report-form" class="panel-card report-form">
+            <div class="form-grid">
+              <label>Tipo de situación<select name="tipo" required><option value="">Selecciona</option><option>Señalización dañada o faltante</option><option>Riesgo para peatones</option><option>Zona escolar peligrosa</option><option>Obstrucción vial</option><option>Otro</option></select></label>
+              <label>Localidad o comunidad<input name="localidad" maxlength="120" placeholder="Ej. Villa Victoria centro" required></label>
+              <label>Fecha del suceso<input name="fecha_evento" type="date"></label>
+            </div>
+            <label>Descripción<textarea name="descripcion" rows="5" maxlength="1500" placeholder="Describe brevemente lo que observaste..." required></textarea></label>
+            <p class="form-hint">Este formulario es un registro educativo y comunitario; no sustituye los canales oficiales de emergencia o denuncia.</p>
+            <button type="submit" class="btn-main">ENVIAR REPORTE →</button>
+            <div id="report-message" class="form-message" role="status" aria-live="polite"></div>
+            <button id="btn-new-report" class="btn-secondary hidden" type="button">CREAR OTRO REPORTE ↗</button>
+          </form>
+          <div class="panel-card reports-history-card">
+            <div class="section-heading"><div><h2>Mis reportes enviados</h2><p>Consulta los registros que has compartido desde tu cuenta.</p></div></div>
+            <div id="my-reports-list" class="record-list"><div class="empty-state">Tus reportes aparecerán aquí.</div></div>
+          </div>
+        </section>
+
+        <section id="view-estadisticas" class="app-view">
+          <div class="view-heading compact"><div><span class="eyebrow">ACTIVIDAD DE LA PLATAFORMA</span><h1>Estadísticas</h1><p>Indicadores calculados con registros reales de la base de datos.</p></div><div class="heading-icon">▥</div></div>
+          <div class="stats-grid">
+            <article><span>USUARIOS REGISTRADOS</span><b id="stat-users">—</b><small>Cuentas de la plataforma</small></article>
+            <article><span>VEHÍCULOS REGISTRADOS</span><b id="stat-vehicles">—</b><small>Registros de usuarios</small></article>
+            <article><span>EVALUACIONES</span><b id="stat-results">—</b><small>Intentos guardados</small></article>
+            <article><span>REPORTES</span><b id="stat-reports">—</b><small>Situaciones registradas</small></article>
+          </div>
+          <div class="panel-card stats-note"><h2>Sobre estos indicadores</h2><p id="stats-message">Conecta Supabase para consultar cifras reales. No se inventan estadísticas.</p></div>
+
+          <section class="municipal-stats" aria-labelledby="municipal-stats-title">
+            <div class="section-heading">
+              <div><span class="eyebrow">DATOS DOCUMENTADOS DEL MUNICIPIO</span><h2 id="municipal-stats-title">Infracciones e incidentes viales en <em>Villa Victoria</em></h2>
+              <p>Indicadores históricos disponibles en documentos oficiales. Se indica el periodo y el tipo de registro para evitar confundir faltas administrativas con accidentes.</p></div>
+            </div>
+
+            <div class="municipal-stat-grid">
+              <article class="municipal-stat-card">
+                <span>FALTAS ADMINISTRATIVAS REGISTRADAS</span><b>457</b>
+                <small>En 2021, de acuerdo con el Plan de Desarrollo Municipal 2022–2024.</small>
+              </article>
+              <article class="municipal-stat-card">
+                <span>NO RESPETAR SEÑALAMIENTOS VIALES</span><b>333</b>
+                <small>Acumulado de 2019 a 2021: 57 en 2019, 77 en 2020 y 34 en 2021.</small>
+              </article>
+              <article class="municipal-stat-card">
+                <span>CONDUCIR EN ESTADO DE EBRIEDAD</span><b>75</b>
+                <small>Acumulado de 2019 a 2021: 21 en 2019, 20 en 2020 y 34 en 2021.</small>
+              </article>
+              <article class="municipal-stat-card">
+                <span>TRÁNSITO PROMEDIO DIARIO</span><b>7,268</b>
+                <small>Vehículos diarios (TDPA) en la estación Villa Victoria, carretera Villa Victoria–El Oro, dato 2025. No representa accidentes.</small>
+              </article>
+            </div>
+
+            <div class="panel-card municipal-analysis">
+              <h3>Comportamiento de algunas faltas viales</h3>
+              <p>Registros reportados por la Comisaría de Seguridad Pública Municipal en el Plan de Desarrollo Municipal. Las cifras corresponden a faltas administrativas y no al total de infracciones de tránsito emitidas por agentes.</p>
+              <div class="municipal-bars" role="img" aria-label="Comparación de faltas por no respetar señalamientos viales y conducir en estado de ebriedad entre 2019 y 2021">
+                <div class="bar-group">
+                  <strong>No respetar señalamientos viales</strong>
+                  <div class="bar-line"><span>2019</span><div><i style="width:74%"></i></div><b>57</b></div>
+                  <div class="bar-line"><span>2020</span><div><i style="width:100%"></i></div><b>77</b></div>
+                  <div class="bar-line"><span>2021</span><div><i style="width:44%"></i></div><b>34</b></div>
+                </div>
+                <div class="bar-group">
+                  <strong>Conducir en estado de ebriedad</strong>
+                  <div class="bar-line"><span>2019</span><div><i style="width:62%"></i></div><b>21</b></div>
+                  <div class="bar-line"><span>2020</span><div><i style="width:59%"></i></div><b>20</b></div>
+                  <div class="bar-line"><span>2021</span><div><i style="width:100%"></i></div><b>34</b></div>
+                </div>
+              </div>
+              <div class="municipal-callout"><b>Dato complementario:</b> el perfil municipal de INESLE reporta para 2024 una tasa de 6.09 casos de lesiones culposas por cada 100,000 habitantes. Es un indicador de lesiones culposas y no equivale, por sí solo, al número de choques viales.</div>
+            </div>
+
+            
+            <div class="panel-card accident-gallery">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">EVIDENCIA FOTOGRÁFICA</span>
+                        <h3>Accidentes y situaciones viales en Villa Victoria</h3>
+                    </div>
+                </div>
+
+                <div class="accident-carousel" id="accident-carousel">
+
+                    <article class="accident-slide active">
+                        <div class="accident-photo-wrap">
+                            <img src="imagenes/accidentes/accidente-01.jpg"
+                                alt="Accidente vial en Villa Victoria">
+                        </div>
+                    </article>
+
+                    <article class="accident-slide">
+                        <div class="accident-photo-wrap">
+                            <img src="imagenes/accidentes/accidente-02.jpg"
+                                alt="Accidente vial en Villa Victoria">
+                        </div>
+                    </article>
+
+                    <article class="accident-slide">
+                        <div class="accident-photo-wrap">
+                            <img src="imagenes/accidentes/accidente-03.jpg"
+                                alt="Accidente vial en Villa Victoria">
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="accident-carousel-controls">
+                    <button type="button" class="btn-secondary" id="accident-prev">
+                        ←
+                    </button>
+
+                    <div class="accident-dots">
+                        <button type="button" class="active" data-accident-slide="0"></button>
+                        <button type="button" data-accident-slide="1"></button>
+                        <button type="button" data-accident-slide="2"></button>
+                    </div>
+
+                    <button type="button" class="btn-secondary" id="accident-next">
+                        →
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="municipal-sources">
+              <b>Fuentes consultadas</b>
+              <a href="https://copladem.edomex.gob.mx/sites/copladem.edomex.gob.mx/files/files/pdf/Planes%20y%20programas/Mpales-2022-2024/Villa_Victoria%20_2022_2024.pdf" target="_blank" rel="noopener">Plan de Desarrollo Municipal de Villa Victoria 2022–2024, cuadros 137 y 141.</a>
+              <a href="https://www.inesle.gob.mx/storage/investigaciones/documentos/Villa%20Victoria.pdf" target="_blank" rel="noopener">INESLE – Perfil municipal de Villa Victoria, incidencia delictiva 2024.</a>
+              <a href="https://www.inegi.org.mx/programas/accidentes/" target="_blank" rel="noopener">INEGI – Estadística de Accidentes de Tránsito Terrestre (ATUS).</a>
+              <small>Nota metodológica: las cifras municipales de faltas viales aquí mostradas corresponden a 2019–2021; el TDPA corresponde a 2025. No se presentan como una serie anual de accidentes. Para publicar un total oficial de choques por año, consulta y filtra la base ATUS por municipio y periodo.</small>
+            </div>
+          </section>
+        </section>
+
+        <section id="view-administracion" class="app-view">
+          <div class="view-heading compact"><div><span class="eyebrow">CENTRO DE CONTROL · ACCESO RESTRINGIDO</span><h1>Administración <em>CECyTO Vial</em></h1><p>Gestiona los contenidos, usuarios y actividad de la plataforma desde un solo lugar.</p></div><div class="heading-icon">⚙</div></div>
+          <div id="admin-denied" class="empty-state hidden">No tienes permisos para acceder a esta sección.</div>
+          <div id="admin-content" class="admin-layout admin-console">
+            <div class="admin-toolbar admin-wide">
+              <div><b>Centro de control</b><small>Las acciones se guardan directamente en Supabase.</small></div>
+              <div class="admin-toolbar-actions"><button type="button" class="btn-secondary" id="admin-refresh">↻ Actualizar datos</button><button type="button" class="btn-secondary" id="admin-export-all">⇩ Exportar reportes CSV</button></div>
+            </div>
+            <div class="admin-kpis admin-wide" id="admin-kpis">
+              <article><span>ARTÍCULOS</span><b id="admin-kpi-rules">—</b><small>Reglamento vial</small></article>
+              <article><span>REPORTES</span><b id="admin-kpi-reports">—</b><small>Situaciones recibidas</small></article>
+              <article><span>VEHÍCULOS</span><b id="admin-kpi-vehicles">—</b><small>Registros de usuarios</small></article>
+            </div>
+            <div class="admin-shortcuts admin-wide">
+              <button type="button" data-admin-scroll="admin-users-panel">👥 Usuarios</button><button type="button" data-admin-scroll="admin-content-panel">▤ Contenidos</button><button type="button" data-admin-scroll="admin-vehicles-panel">▣ Vehículos</button><button type="button" data-admin-scroll="admin-results-panel">✓ Evaluaciones</button><button type="button" data-admin-scroll="admin-reports-panel">⚑ Reportes</button>
+            </div>
+            <div class="panel-card admin-wide" id="admin-users-panel">
+              <div class="admin-section-head">
+                <div><h2>Usuarios registrados</h2><p>Consulta las cuentas creadas en la plataforma. Puedes modificar el nombre visible o eliminar una cuenta de usuario.</p></div>
+                <button type="button" class="btn-secondary" id="admin-users-refresh">↻ Actualizar usuarios</button>
+              </div>
+              <div class="admin-user-summary" id="admin-users-count">Cargando usuarios registrados…</div>
+              <div id="admin-users-list" class="record-list"></div>
+              <p class="admin-user-note">Por seguridad, el correo de acceso y las contraseñas no se modifican desde este panel. Las cuentas administradoras están protegidas.</p>
+            </div>
+            <div class="admin-wide" id="admin-content-panel"><div class="admin-section-head"><div><h2>Administración de contenido</h2><p>Agrega, edita o elimina información que se mostrará a los usuarios.</p></div></div>
+              <div class="admin-layout">
+                <form id="admin-rule-form" class="panel-card"><h2 id="admin-rule-form-title">Agregar artículo del reglamento</h2><input type="hidden" name="id"><label>Título<input name="titulo" maxlength="150" required></label><div class="form-grid"><label>Artículo / referencia<input name="articulo" maxlength="80"></label><label>Categoría<select name="categoria"><option>Conductores</option><option>Señalización</option><option>Peatones</option><option>Vehículos</option><option>Documentación</option></select></label></div><label>Contenido<textarea name="contenido" rows="4" required></textarea></label><label>Fuente oficial<input name="fuente" maxlength="200" placeholder="Nombre de la fuente" required></label><label>URL de la fuente<input name="fuente_url" type="url" placeholder="https://..."></label><div class="admin-form-actions"><button class="btn-main" type="submit">GUARDAR ARTÍCULO</button><button class="btn-secondary hidden" id="admin-rule-cancel" type="button">Cancelar edición</button></div><div id="admin-rule-message" class="form-message"></div></form>
+                <form id="admin-fault-form" class="panel-card"><h2 id="admin-fault-form-title">Agregar infracción</h2><input type="hidden" name="id"><label>Nombre<input name="nombre" maxlength="150" required></label><label>Categoría<select name="categoria"><option>Conducta</option><option>Seguridad</option><option>Señalización</option><option>Documentación</option></select></label><label>Descripción<textarea name="descripcion" rows="4" required></textarea></label><label>Recomendación<textarea name="recomendacion" rows="3" required></textarea></label><div class="admin-form-actions"><button class="btn-main" type="submit">GUARDAR INFRACCIÓN</button><button class="btn-secondary hidden" id="admin-fault-cancel" type="button">Cancelar edición</button></div><div id="admin-fault-message" class="form-message"></div></form>
+                <form id="admin-safety-form" class="panel-card admin-wide"><h2 id="admin-safety-form-title">Agregar tema de seguridad vial</h2><input type="hidden" name="id"><div class="form-grid"><label>Título<input name="titulo" maxlength="150" required></label><label>Categoría<input name="categoria" maxlength="80" placeholder="Ej. Prevención" required></label></div><label>Descripción breve<textarea name="descripcion" rows="2" required></textarea></label><label>Explicación completa<textarea name="explicacion" rows="3"></textarea></label><div class="form-grid"><label>Ejemplo práctico<textarea name="ejemplo" rows="2"></textarea></label><label>Recomendaciones<textarea name="pasos_practicos" rows="2"></textarea></label></div><div class="form-grid"><label>Imagen (URL)<input name="imagen" type="url" placeholder="https://..."></label><label>Fuente (URL)<input name="fuente_url" type="url" placeholder="https://..."></label></div><label><input name="publicado" type="checkbox" value="true" checked> Publicar tema para usuarios</label><div class="admin-form-actions"><button class="btn-main" type="submit">GUARDAR TEMA</button><button class="btn-secondary hidden" id="admin-safety-cancel" type="button">Cancelar edición</button></div><div id="admin-safety-message" class="form-message"></div></form>
+              </div>
+            </div>
+            <div class="panel-card admin-wide" id="admin-vehicles-panel"><div class="admin-section-head"><div><h2>Vehículos registrados</h2><p>Consulta y elimina registros cuando sea necesario.</p></div><button type="button" class="btn-secondary" data-export-table="vehicles">⇩ Exportar vehículos</button></div><div id="admin-vehicles-list" class="record-list"></div></div>
+            <div class="panel-card admin-wide" id="admin-results-panel"><div class="admin-section-head"><div><h2>Evaluaciones e historial</h2><p>Consulta resultados y elimina registros incorrectos.</p></div><button type="button" class="btn-secondary" data-export-table="results">⇩ Exportar resultados</button></div><div id="admin-results-list" class="record-list"></div></div>
+            <div class="panel-card admin-wide" id="admin-reports-panel"><div class="admin-section-head"><div><h2>Reportes comunitarios</h2><p>Cambia el estado de atención o elimina reportes que ya no deban conservarse.</p></div><button type="button" class="btn-secondary" data-export-table="reports">⇩ Exportar reportes</button></div><div id="admin-reports-list" class="record-list"></div></div>
+            <div class="panel-card admin-wide admin-security-note"><b>Seguridad y protección de datos</b><p>El panel no muestra contraseñas ni permite eliminaciones de cuentas Auth desde el navegador. Los permisos se validan mediante RLS de Supabase. Nunca coloques la clave <code>service_role</code> en archivos públicos.</p></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  </section>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

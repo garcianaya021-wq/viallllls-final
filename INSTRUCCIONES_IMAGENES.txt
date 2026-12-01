@@ -1,0 +1,63 @@
+CECyTO Vial — NOMBRES Y UBICACIÓN DE IMÁGENES
+
+Todas las imágenes deben estar en formato JPG y guardarse dentro de la carpeta correspondiente, debajo de public/imagenes/.
+
+REGLAMENTO VIAL (140 imágenes)
+Ruta: public/imagenes/reglamento/
+
+General:
+general-01.jpg, general-02.jpg, general-03.jpg, general-04.jpg, general-05.jpg, general-06.jpg, general-07.jpg, general-08.jpg, general-09.jpg, general-10.jpg
+
+Señalización:
+se-alizaci-n-01.jpg, se-alizaci-n-02.jpg, se-alizaci-n-03.jpg, se-alizaci-n-04.jpg, se-alizaci-n-05.jpg, se-alizaci-n-06.jpg, se-alizaci-n-07.jpg, se-alizaci-n-08.jpg, se-alizaci-n-09.jpg, se-alizaci-n-10.jpg
+
+Semáforos:
+sem-foros-01.jpg, sem-foros-02.jpg, sem-foros-03.jpg, sem-foros-04.jpg, sem-foros-05.jpg, sem-foros-06.jpg, sem-foros-07.jpg, sem-foros-08.jpg, sem-foros-09.jpg, sem-foros-10.jpg
+
+Conductores:
+conductores-01.jpg, conductores-02.jpg, conductores-03.jpg, conductores-04.jpg, conductores-05.jpg, conductores-06.jpg, conductores-07.jpg, conductores-08.jpg, conductores-09.jpg, conductores-10.jpg
+
+Velocidad:
+velocidad-01.jpg, velocidad-02.jpg, velocidad-03.jpg, velocidad-04.jpg, velocidad-05.jpg, velocidad-06.jpg, velocidad-07.jpg, velocidad-08.jpg, velocidad-09.jpg, velocidad-10.jpg
+
+Seguridad:
+seguridad-01.jpg, seguridad-02.jpg, seguridad-03.jpg, seguridad-04.jpg, seguridad-05.jpg, seguridad-06.jpg, seguridad-07.jpg, seguridad-08.jpg, seguridad-09.jpg, seguridad-10.jpg
+
+Prioridad de paso:
+prioridad-de-paso-01.jpg, prioridad-de-paso-02.jpg, prioridad-de-paso-03.jpg, prioridad-de-paso-04.jpg, prioridad-de-paso-05.jpg, prioridad-de-paso-06.jpg, prioridad-de-paso-07.jpg, prioridad-de-paso-08.jpg, prioridad-de-paso-09.jpg, prioridad-de-paso-10.jpg
+
+Motociclistas:
+motociclistas-01.jpg, motociclistas-02.jpg, motociclistas-03.jpg, motociclistas-04.jpg, motociclistas-05.jpg, motociclistas-06.jpg, motociclistas-07.jpg, motociclistas-08.jpg, motociclistas-09.jpg, motociclistas-10.jpg
+
+Documentación:
+documentaci-n-01.jpg, documentaci-n-02.jpg, documentaci-n-03.jpg, documentaci-n-04.jpg, documentaci-n-05.jpg, documentaci-n-06.jpg, documentaci-n-07.jpg, documentaci-n-08.jpg, documentaci-n-09.jpg, documentaci-n-10.jpg
+
+Peatones:
+peatones-01.jpg, peatones-02.jpg, peatones-03.jpg, peatones-04.jpg, peatones-05.jpg, peatones-06.jpg, peatones-07.jpg, peatones-08.jpg, peatones-09.jpg, peatones-10.jpg
+
+Estacionamiento:
+estacionamiento-01.jpg, estacionamiento-02.jpg, estacionamiento-03.jpg, estacionamiento-04.jpg, estacionamiento-05.jpg, estacionamiento-06.jpg, estacionamiento-07.jpg, estacionamiento-08.jpg, estacionamiento-09.jpg, estacionamiento-10.jpg
+
+Emergencias:
+emergencias-01.jpg, emergencias-02.jpg, emergencias-03.jpg, emergencias-04.jpg, emergencias-05.jpg, emergencias-06.jpg, emergencias-07.jpg, emergencias-08.jpg, emergencias-09.jpg, emergencias-10.jpg
+
+Alcohol y sustancias:
+alcohol-y-sustancias-01.jpg, alcohol-y-sustancias-02.jpg, alcohol-y-sustancias-03.jpg, alcohol-y-sustancias-04.jpg, alcohol-y-sustancias-05.jpg, alcohol-y-sustancias-06.jpg, alcohol-y-sustancias-07.jpg, alcohol-y-sustancias-08.jpg, alcohol-y-sustancias-09.jpg, alcohol-y-sustancias-10.jpg
+
+Leyes de movilidad:
+leyes-de-movilidad-01.jpg, leyes-de-movilidad-02.jpg, leyes-de-movilidad-03.jpg, leyes-de-movilidad-04.jpg, leyes-de-movilidad-05.jpg, leyes-de-movilidad-06.jpg, leyes-de-movilidad-07.jpg, leyes-de-movilidad-08.jpg, leyes-de-movilidad-09.jpg, leyes-de-movilidad-10.jpg
+
+INFRACCIONES (25 imágenes)
+Ruta: public/imagenes/infracciones/
+infraccion-01.jpg, infraccion-02.jpg, infraccion-03.jpg, infraccion-04.jpg, infraccion-05.jpg, infraccion-06.jpg, infraccion-07.jpg, infraccion-08.jpg, infraccion-09.jpg, infraccion-10.jpg, infraccion-11.jpg, infraccion-12.jpg, infraccion-13.jpg, infraccion-14.jpg, infraccion-15.jpg, infraccion-16.jpg, infraccion-17.jpg, infraccion-18.jpg, infraccion-19.jpg, infraccion-20.jpg, infraccion-21.jpg, infraccion-22.jpg, infraccion-23.jpg, infraccion-24.jpg, infraccion-25.jpg
+
+SEGURIDAD VIAL (24 imágenes)
+Ruta: public/imagenes/seguridad/
+seguridad-01.jpg, seguridad-02.jpg, seguridad-03.jpg, seguridad-04.jpg, seguridad-05.jpg, seguridad-06.jpg, seguridad-07.jpg, seguridad-08.jpg, seguridad-09.jpg, seguridad-10.jpg, seguridad-11.jpg, seguridad-12.jpg, seguridad-13.jpg, seguridad-14.jpg, seguridad-15.jpg, seguridad-16.jpg, seguridad-17.jpg, seguridad-18.jpg, seguridad-19.jpg, seguridad-20.jpg, seguridad-21.jpg, seguridad-22.jpg, seguridad-23.jpg, seguridad-24.jpg
+
+REGLAS:
+- Conserva exactamente los nombres, guiones y números.
+- No uses .png ni .jpeg; convierte las fotografías a .jpg.
+- No cambies los nombres de las carpetas.
+- Si una fotografía todavía no existe, la tarjeta mostrará el nombre del archivo que falta.
+- Las imágenes se muestran en las tarjetas de su tema correspondiente.

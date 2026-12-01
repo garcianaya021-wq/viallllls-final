@@ -1,0 +1,34 @@
+CECyTO Vial — actualización del panel administrativo
+
+1. Haz una copia de seguridad de esta carpeta y de tu proyecto Supabase.
+2. Confirma en public/app.js que SUPABASE_URL y SUPABASE_ANON_KEY sean los de tu proyecto. No uses service_role en el navegador.
+3. En Supabase abre SQL Editor y ejecuta completo database/supabase.sql. Esta versión añade la tabla temas_seguridad y funciones administrativas seguras sin borrar los registros existentes.
+4. Si vas a crear un administrador nuevo, abre database/CREAR_ADMIN_SUPABASE.sql, reemplaza TU_GMAIL@gmail.com por el Gmail exacto y ejecuta ese bloque antes de crear la cuenta.
+5. En Supabase entra a Authentication → Users → Add user. Crea el usuario con ese mismo correo y establece una contraseña segura.
+6. Abre public/index.html mediante Live Server. Accede desde ACCESO ADMINISTRADOR.
+
+Funciones del administrador:
+- Resumen y actualización de métricas.
+- Búsqueda de perfiles, edición de nombre visible y eliminación controlada de cuentas normales.
+- Alta, edición y eliminación de artículos, infracciones y temas adicionales de seguridad vial.
+- Consulta, edición y eliminación de vehículos.
+- Consulta y eliminación de resultados de evaluaciones.
+- Moderación y eliminación de reportes.
+- Exportación de listados CSV.
+
+La eliminación de cuentas Auth se realiza mediante una función SQL protegida que solo permite a un administrador eliminar cuentas normales; no permite eliminar administradores ni la propia cuenta. Nunca compartas contraseñas ni claves service_role.
+
+REPARACIÓN DE GESTIÓN DE USUARIOS (01/12/2026)
+1. En Supabase abre SQL Editor > New query.
+2. Abre database/REPARAR_USUARIOS_ADMIN.sql, copia todo y pulsa Run.
+3. Recarga CECyTO Vial e inicia sesión como administrador.
+4. En Administración > Usuarios aparecerán las cuentas existentes de Authentication, con su correo, nombre, rol y fecha.
+5. "Editar nombre" modifica el nombre visible del perfil. "Eliminar cuenta" elimina definitivamente la cuenta de un usuario normal y sus registros relacionados.
+Por seguridad, el panel no permite eliminar cuentas con rol admin ni la cuenta del administrador que inició sesión. No se puede cambiar el correo de acceso desde esta pantalla.
+
+GESTIÓN DE USUARIOS EN ADMINISTRACIÓN
+- En el panel administrador entra al acceso rápido "Usuarios" para ver las cuentas registradas, correo, nombre, rol y fecha de registro.
+- "Editar datos" permite modificar el nombre completo visible del perfil.
+- "Eliminar cuenta" elimina la cuenta normal de Supabase Auth y sus registros relacionados. No permite borrar administradores ni la cuenta que inició sesión.
+- Antes de usar esta sección, ejecuta una sola vez database/REPARAR_USUARIOS_ADMIN.sql en Supabase > SQL Editor. Este script agrega/sincroniza el correo de los perfiles y configura las funciones SQL seguras.
+- El correo de inicio de sesión y las contraseñas no se editan desde el panel web.
